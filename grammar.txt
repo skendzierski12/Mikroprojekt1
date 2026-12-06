@@ -1,0 +1,17 @@
+%import common.WS
+%ignore WS
+
+start: price_question | quantity_question | stock_question
+
+price_question: HOW_MUCH BE DET  item| HOW_MUCH BE item 
+quantity_question: HOW_MUCH item BE THERE | HOW_MANY item BE THERE
+stock_question: BE THERE DET item | BE THERE item
+
+HOW_MUCH : "how much" 
+HOW_MANY : "how many" 
+BE : "is"|"are"
+DET : "the"|"a"|"any"
+ITEM : /[a-z]+/
+THERE: "there"
+item : ITEM+
+

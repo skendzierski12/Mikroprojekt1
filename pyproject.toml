@@ -1,0 +1,34 @@
+[project]
+name = "talk-shop"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Szymon Kendzierski", email = "skendzierski@st.swps.edu.pl" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "lark"
+]
+
+[project.scripts]
+talk-shop = "talk_shop.talk_shop:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+  "ruff",
+  "mypy",
+  "pytest",
+  "pytest-cov",
+  "coverage",
+  "pre-commit",
+  "ipython"
+]
+
+nlp = [
+    "lark"
+]
